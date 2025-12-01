@@ -2,7 +2,7 @@
 -- NEEDS buffer_read_f64
 -- NEEDS buffer_write_u32
 -- NEEDS raw_memory
-local function rt_create_f64_from_u32(source_1: number, source_2: number): number
+local function rt_create_f64_from_u32(source_1, source_2)
 	buffer_write_u32(RAW_MEMORY, 0, source_1)
 	buffer_write_u32(RAW_MEMORY, 4, source_2)
 
@@ -13,7 +13,7 @@ end
 local rt_absolute_f64 = math.abs
 
 -- SECTION negate_f64
-local function rt_negate_f64(source: number): number
+local function rt_negate_f64(source)
 	return -source
 end
 
@@ -29,7 +29,7 @@ local rt_round_down_f64 = math.floor
 -- SECTION truncate_f64
 -- NEEDS math_ceil
 -- NEEDS math_floor
-local function rt_truncate_f64(source: number): number
+local function rt_truncate_f64(source)
 	return if source >= 0 then math_floor(source) else math_ceil(source)
 end
 
@@ -37,7 +37,7 @@ end
 -- NEEDS is_positive
 -- NEEDS math_abs
 -- NEEDS math_round
-local function rt_nearest_f64(source: number): number
+local function rt_nearest_f64(source)
 	local positive = is_positive(source)
 	local source = math_abs(source)
 	local rounded = math_round(source)
@@ -50,79 +50,79 @@ local function rt_nearest_f64(source: number): number
 end
 
 -- SECTION add_f64
-local function rt_add_f64(lhs: number, rhs: number): number
+local function rt_add_f64(lhs, rhs)
 	return lhs + rhs
 end
 
 -- SECTION subtract_f64
-local function rt_subtract_f64(lhs: number, rhs: number): number
+local function rt_subtract_f64(lhs, rhs)
 	return lhs - rhs
 end
 
 -- SECTION multiply_f64
-local function rt_multiply_f64(lhs: number, rhs: number): number
+local function rt_multiply_f64(lhs, rhs)
 	return lhs * rhs
 end
 
 -- SECTION divide_f64
-local function rt_divide_f64(lhs: number, rhs: number): number
+local function rt_divide_f64(lhs, rhs)
 	return lhs / rhs
 end
 
 -- SECTION minimum_f64
 -- NEEDS is_positive
 -- NEEDS math_min
-local function rt_minimum_f64(lhs: number, rhs: number): number
+local function rt_minimum_f64(lhs, rhs)
 	return if is_positive(rhs) then math_min(lhs, rhs) else math_min(rhs, lhs)
 end
 
 -- SECTION maximum_f64
 -- NEEDS is_positive
 -- NEEDS math_max
-local function rt_maximum_f64(lhs: number, rhs: number): number
+local function rt_maximum_f64(lhs, rhs)
 	return if is_positive(lhs) then math_max(lhs, rhs) else math_max(rhs, lhs)
 end
 
 -- SECTION copy_sign_f64
 -- NEEDS is_positive
 -- NEEDS math_abs
-local function rt_copy_sign_f64(lhs: number, rhs: number): number
+local function rt_copy_sign_f64(lhs, rhs)
 	return if is_positive(rhs) then math_abs(lhs) else -math_abs(lhs)
 end
 
 -- SECTION equal_f64
-local function rt_equal_f64(lhs: number, rhs: number): boolean
+local function rt_equal_f64(lhs, rhs)
 	return lhs == rhs
 end
 
 -- SECTION not_equal_f64
-local function rt_not_equal_f64(lhs: number, rhs: number): boolean
+local function rt_not_equal_f64(lhs, rhs)
 	return lhs ~= rhs
 end
 
 -- SECTION less_than_f64
-local function rt_less_than_f64(lhs: number, rhs: number): boolean
+local function rt_less_than_f64(lhs, rhs)
 	return lhs < rhs
 end
 
 -- SECTION greater_than_f64
-local function rt_greater_than_f64(lhs: number, rhs: number): boolean
+local function rt_greater_than_f64(lhs, rhs)
 	return lhs > rhs
 end
 
 -- SECTION less_than_equal_f64
-local function rt_less_than_equal_f64(lhs: number, rhs: number): boolean
+local function rt_less_than_equal_f64(lhs, rhs)
 	return lhs <= rhs
 end
 
 -- SECTION greater_than_equal_f64
-local function rt_greater_than_equal_f64(lhs: number, rhs: number): boolean
+local function rt_greater_than_equal_f64(lhs, rhs)
 	return lhs >= rhs
 end
 
 -- SECTION narrow_f64
 -- NEEDS vector_create
-local function rt_narrow_f64(source: number): vector
+local function rt_narrow_f64(source)
 	return vector_create(source, 0, 0)
 end
 
@@ -130,7 +130,7 @@ end
 -- NEEDS bit_or
 -- NEEDS math_ceil
 -- NEEDS math_floor
-local function rt_saturate_f64_to_s32(source: number): number
+local function rt_saturate_f64_to_s32(source)
 	if source ~= source then
 		return 0
 	end
@@ -156,7 +156,7 @@ end
 -- NEEDS bit_or
 -- NEEDS math_ceil
 -- NEEDS math_floor
-local function rt_truncate_f64_to_s32(source: number): number
+local function rt_truncate_f64_to_s32(source)
 	if source ~= source then
 		error("invalid conversion to integer", 2)
 	end
@@ -182,7 +182,7 @@ end
 -- NEEDS bit_or
 -- NEEDS math_ceil
 -- NEEDS math_floor
-local function rt_saturate_f64_to_u32(source: number): number
+local function rt_saturate_f64_to_u32(source)
 	if source ~= source then
 		return 0
 	end
@@ -208,7 +208,7 @@ end
 -- NEEDS bit_or
 -- NEEDS math_ceil
 -- NEEDS math_floor
-local function rt_truncate_f64_to_u32(source: number): number
+local function rt_truncate_f64_to_u32(source)
 	if source ~= source then
 		error("invalid conversion to integer", 2)
 	end
@@ -237,7 +237,7 @@ end
 -- NEEDS math_ceil
 -- NEEDS math_floor
 -- NEEDS truncate_f64_to_u64_unchecked
-local function rt_saturate_f64_to_s64(source: number): number
+local function rt_saturate_f64_to_s64(source)
 	if source ~= source then
 		return ZERO_U64
 	end
@@ -268,7 +268,7 @@ end
 -- NEEDS math_floor
 -- NEEDS negate_i64
 -- NEEDS truncate_f64_to_u64_unchecked
-local function rt_truncate_f64_to_s64(source: number): number
+local function rt_truncate_f64_to_s64(source)
 	if source ~= source then
 		error("invalid conversion to integer", 2)
 	end
@@ -300,7 +300,7 @@ end
 -- NEEDS math_ceil
 -- NEEDS math_floor
 -- NEEDS truncate_f64_to_u64_unchecked
-local function rt_saturate_f64_to_u64(source: number): number
+local function rt_saturate_f64_to_u64(source)
 	if source ~= source then
 		return ZERO_U64
 	end
@@ -325,7 +325,7 @@ end
 -- SECTION truncate_f64_to_u64_unchecked
 -- NEEDS bit_or
 -- NEEDS create_i64_from_u32
-local function rt_truncate_f64_to_u64_unchecked(source: number): number
+local function rt_truncate_f64_to_u64_unchecked(source)
 	local source_1 = bit_or(source % 0x1_0000_0000, 0)
 	local source_2 = bit_or(source / 0x1_0000_0000, 0)
 
@@ -336,7 +336,7 @@ end
 -- NEEDS math_ceil
 -- NEEDS math_floor
 -- NEEDS truncate_f64_to_u64_unchecked
-local function rt_truncate_f64_to_u64(source: number): number
+local function rt_truncate_f64_to_u64(source)
 	if source ~= source then
 		error("invalid conversion to integer", 2)
 	end
@@ -359,6 +359,6 @@ local function rt_truncate_f64_to_u64(source: number): number
 end
 
 -- SECTION transmute_f64_to_i64
-local function rt_transmute_f64_to_i64(source: number): number
+local function rt_transmute_f64_to_i64(source)
 	return source
 end

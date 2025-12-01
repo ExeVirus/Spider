@@ -68,13 +68,13 @@ pub struct Sections {
 }
 
 impl Sections {
-	pub const BASE_SOURCE: &str = include_str!("../../runtime/base.luau");
-	pub const I32_SOURCE: &str = include_str!("../../runtime/i32.luau");
-	pub const I64_SOURCE: &str = include_str!("../../runtime/i64.luau");
-	pub const F32_SOURCE: &str = include_str!("../../runtime/f32.luau");
-	pub const F64_SOURCE: &str = include_str!("../../runtime/f64.luau");
-	pub const TABLE_SOURCE: &str = include_str!("../../runtime/table.luau");
-	pub const MEMORY_SOURCE: &str = include_str!("../../runtime/memory.luau");
+	pub const BASE_SOURCE: &str = include_str!("../../runtime/base.lua");
+	pub const I32_SOURCE: &str = include_str!("../../runtime/i32.lua");
+	pub const I64_SOURCE: &str = include_str!("../../runtime/i64.lua");
+	pub const F32_SOURCE: &str = include_str!("../../runtime/f32.lua");
+	pub const F64_SOURCE: &str = include_str!("../../runtime/f64.lua");
+	pub const TABLE_SOURCE: &str = include_str!("../../runtime/table.lua");
+	pub const MEMORY_SOURCE: &str = include_str!("../../runtime/memory.lua");
 
 	#[must_use]
 	pub fn with_built_ins() -> Self {

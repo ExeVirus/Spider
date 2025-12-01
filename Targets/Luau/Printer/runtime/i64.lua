@@ -2,7 +2,7 @@
 -- NEEDS buffer_read_f64
 -- NEEDS buffer_write_u32
 -- NEEDS raw_memory
-local function rt_create_i64_from_u32(source_1: number, source_2: number): number
+local function rt_create_i64_from_u32(source_1, source_2)
 	buffer_write_u32(RAW_MEMORY, 0, source_1)
 	buffer_write_u32(RAW_MEMORY, 4, source_2)
 
@@ -13,7 +13,7 @@ end
 -- NEEDS buffer_read_u32
 -- NEEDS buffer_write_f64
 -- NEEDS raw_memory
-local function rt_create_u32_from_i64(source: number): (number, number)
+local function rt_create_u32_from_i64(source)
 	buffer_write_f64(RAW_MEMORY, 0, source)
 
 	return buffer_read_u32(RAW_MEMORY, 0), buffer_read_u32(RAW_MEMORY, 4)
@@ -23,7 +23,7 @@ end
 -- NEEDS buffer_read_u32
 -- NEEDS buffer_write_f64
 -- NEEDS raw_memory
-local function rt_create_u32_from_i64_1(source: number): number
+local function rt_create_u32_from_i64_1(source)
 	buffer_write_f64(RAW_MEMORY, 0, source)
 
 	return buffer_read_u32(RAW_MEMORY, 0)
@@ -33,7 +33,7 @@ end
 -- NEEDS buffer_read_u32
 -- NEEDS buffer_write_f64
 -- NEEDS raw_memory
-local function rt_create_u32_from_i64_2(source: number): number
+local function rt_create_u32_from_i64_2(source)
 	buffer_write_f64(RAW_MEMORY, 0, source)
 
 	return buffer_read_u32(RAW_MEMORY, 4)
@@ -43,7 +43,7 @@ end
 -- NEEDS bit_and
 -- NEEDS bit_rshift
 -- NEEDS create_u32_from_i64
-local function rt_create_u16_from_i64(source: number): (number, number, number, number)
+local function rt_create_u16_from_i64(source)
 	local source_1, source_2 = rt_create_u32_from_i64(source)
 
 	return bit_and(source_1, 0xFFFF), bit_rshift(source_1, 16), bit_and(source_2, 0xFFFF), bit_rshift(source_2, 16)
@@ -68,7 +68,7 @@ local MAXIMUM_S64 = rt_create_i64_from_u32(0xFFFF_FFFF, 0x7FFF_FFFF)
 -- NEEDS count_ones_i32
 -- NEEDS create_i64_from_u32
 -- NEEDS create_u32_from_i64
-local function rt_count_ones_i64(source: number): number
+local function rt_count_ones_i64(source)
 	local source_1, source_2 = rt_create_u32_from_i64(source)
 	local ones = rt_count_ones_i32(source_1) + rt_count_ones_i32(source_2)
 
@@ -78,7 +78,7 @@ end
 -- SECTION raw_leading_zeroes_i64
 -- NEEDS bit_countlz
 -- NEEDS create_u32_from_i64
-local function rt_raw_leading_zeroes_i64(source: number): number
+local function rt_raw_leading_zeroes_i64(source)
 	local source_1, source_2 = rt_create_u32_from_i64(source)
 
 	return if source_2 == 0 then bit_countlz(source_1) + 32 else bit_countlz(source_2)
@@ -87,7 +87,7 @@ end
 -- SECTION leading_zeroes_i64
 -- NEEDS create_i64_from_u32
 -- NEEDS raw_leading_zeroes_i64
-local function rt_leading_zeroes_i64(source: number): number
+local function rt_leading_zeroes_i64(source)
 	local zeroes = rt_raw_leading_zeroes_i64(source)
 
 	return rt_create_i64_from_u32(zeroes, 0)
@@ -97,7 +97,7 @@ end
 -- NEEDS bit_countrz
 -- NEEDS create_i64_from_u32
 -- NEEDS create_u32_from_i64
-local function rt_trailing_zeroes_i64(source: number): number
+local function rt_trailing_zeroes_i64(source)
 	local source_1, source_2 = rt_create_u32_from_i64(source)
 	local zeroes = if source_1 == 0 then bit_countrz(source_2) + 32 else bit_countrz(source_1)
 
@@ -108,7 +108,7 @@ end
 -- NEEDS bit_not
 -- NEEDS create_i64_from_u32
 -- NEEDS create_u32_from_i64
-local function rt_negate_i64(source: number): number
+local function rt_negate_i64(source)
 	local source_1, source_2 = rt_create_u32_from_i64(source)
 	local result_1 = bit_not(source_1) + 1
 	local result_2 = bit_not(source_2)
@@ -128,7 +128,7 @@ end
 -- SECTION add_i64
 -- NEEDS create_i64_from_u32
 -- NEEDS create_u32_from_i64
-local function rt_add_i64(lhs: number, rhs: number): number
+local function rt_add_i64(lhs, rhs)
 	local lhs_1, lhs_2 = rt_create_u32_from_i64(lhs)
 	local rhs_1, rhs_2 = rt_create_u32_from_i64(rhs)
 
@@ -150,7 +150,7 @@ end
 -- SECTION subtract_i64
 -- NEEDS create_i64_from_u32
 -- NEEDS create_u32_from_i64
-local function rt_subtract_i64(lhs: number, rhs: number): number
+local function rt_subtract_i64(lhs, rhs)
 	local lhs_1, lhs_2 = rt_create_u32_from_i64(lhs)
 	local rhs_1, rhs_2 = rt_create_u32_from_i64(rhs)
 
@@ -172,7 +172,7 @@ end
 -- SECTION multiply_fast_i64
 -- NEEDS create_u32_from_i64
 -- NEEDS truncate_f64_to_u64
-local function rt_multiply_fast_i64(lhs: number, rhs: number): number?
+local function rt_multiply_fast_i64(lhs, rhs)?
 	local lhs_1, lhs_2 = rt_create_u32_from_i64(lhs)
 	local rhs_1, rhs_2 = rt_create_u32_from_i64(rhs)
 
@@ -191,7 +191,7 @@ end
 -- NEEDS create_i64_from_u32
 -- NEEDS create_u16_from_i64
 -- NEEDS multiply_fast_i64
-local function rt_multiply_i64(lhs: number, rhs: number): number
+local function rt_multiply_i64(lhs, rhs)
 	local result = rt_multiply_fast_i64(lhs, rhs)
 
 	if result then
@@ -235,7 +235,7 @@ end
 
 -- SECTION is_zero_i64
 -- NEEDS create_u32_from_i64_2
-local function rt_is_zero_i64(source: number): boolean
+local function rt_is_zero_i64(source)
 	if source == 0 then
 		local source_2 = rt_create_u32_from_i64_2(source)
 
@@ -252,7 +252,7 @@ end
 -- NEEDS equal_i64
 -- NEEDS is_positive
 -- NEEDS negate_i64
-local function rt_divide_s64(lhs: number, rhs: number): number
+local function rt_divide_s64(lhs, rhs)
 	if rt_equal_i64(lhs, MINIMUM_S64) and rt_equal_i64(rhs, ALL_U64) then
 		error("integer overflow", 2)
 	end
@@ -288,7 +288,7 @@ end
 -- NEEDS shift_left_i64
 -- NEEDS subtract_i64
 -- NEEDS truncate_f64_to_u64
-local function rt_divide_u64(lhs: number, rhs: number): (number, number)
+local function rt_divide_u64(lhs, rhs)
 	if rt_is_zero_i64(rhs) then
 		error("integer divide by zero", 2)
 	end
@@ -325,7 +325,7 @@ end
 -- NEEDS divide_u64
 -- NEEDS is_positive
 -- NEEDS negate_i64
-local function rt_remainder_s64(lhs: number, rhs: number): number
+local function rt_remainder_s64(lhs, rhs)
 	local lhs_is_positive = is_positive(lhs)
 	local rhs_is_positive = is_positive(rhs)
 
@@ -348,7 +348,7 @@ end
 
 -- SECTION remainder_u64
 -- NEEDS divide_u64
-local function rt_remainder_u64(lhs: number, rhs: number): number
+local function rt_remainder_u64(lhs, rhs)
 	local _, remainder = rt_divide_u64(lhs, rhs)
 
 	return remainder
@@ -358,7 +358,7 @@ end
 -- NEEDS bit_and
 -- NEEDS create_i64_from_u32
 -- NEEDS create_u32_from_i64
-local function rt_and_i64(lhs: number, rhs: number): number
+local function rt_and_i64(lhs, rhs)
 	local lhs_1, lhs_2 = rt_create_u32_from_i64(lhs)
 	local rhs_1, rhs_2 = rt_create_u32_from_i64(rhs)
 
@@ -369,7 +369,7 @@ end
 -- NEEDS bit_or
 -- NEEDS create_i64_from_u32
 -- NEEDS create_u32_from_i64
-local function rt_or_i64(lhs: number, rhs: number): number
+local function rt_or_i64(lhs, rhs)
 	local lhs_1, lhs_2 = rt_create_u32_from_i64(lhs)
 	local rhs_1, rhs_2 = rt_create_u32_from_i64(rhs)
 
@@ -380,7 +380,7 @@ end
 -- NEEDS bit_xor
 -- NEEDS create_i64_from_u32
 -- NEEDS create_u32_from_i64
-local function rt_exclusive_or_i64(lhs: number, rhs: number): number
+local function rt_exclusive_or_i64(lhs, rhs)
 	local lhs_1, lhs_2 = rt_create_u32_from_i64(lhs)
 	local rhs_1, rhs_2 = rt_create_u32_from_i64(rhs)
 
@@ -394,7 +394,7 @@ end
 -- NEEDS create_i64_from_u32
 -- NEEDS create_u32_from_i64
 -- NEEDS create_u32_from_i64_1
-local function rt_shift_left_i64(lhs: number, rhs: number): number
+local function rt_shift_left_i64(lhs, rhs)
 	local shift_1 = bit_and(rt_create_u32_from_i64_1(rhs), 0x3F)
 
 	if shift_1 >= 32 then
@@ -422,7 +422,7 @@ end
 -- NEEDS create_u32_from_i64
 -- NEEDS create_u32_from_i64_1
 -- NEEDS create_u32_from_i64_2
-local function rt_shift_right_s64(lhs: number, rhs: number): number
+local function rt_shift_right_s64(lhs, rhs)
 	local shift_1 = bit_and(rt_create_u32_from_i64_1(rhs), 0x3F)
 
 	if shift_1 >= 32 then
@@ -450,7 +450,7 @@ end
 -- NEEDS create_u32_from_i64
 -- NEEDS create_u32_from_i64_1
 -- NEEDS create_u32_from_i64_2
-local function rt_shift_right_u64(lhs: number, rhs: number): number
+local function rt_shift_right_u64(lhs, rhs)
 	local shift_1 = bit_and(rt_create_u32_from_i64_1(rhs), 0x3F)
 
 	if shift_1 >= 32 then
@@ -478,7 +478,7 @@ local SIXTY_FOUR_I64 = rt_create_i64_from_u32(64, 0)
 -- NEEDS shift_left_i64
 -- NEEDS shift_right_u64
 -- NEEDS subtract_i64
-local function rt_rotate_left_i64(lhs: number, rhs: number): number
+local function rt_rotate_left_i64(lhs, rhs)
 	local result_1 = rt_shift_left_i64(lhs, rhs)
 	local result_2 = rt_shift_right_u64(lhs, rt_subtract_i64(SIXTY_FOUR_I64, rhs))
 
@@ -491,7 +491,7 @@ end
 -- NEEDS shift_left_i64
 -- NEEDS shift_right_u64
 -- NEEDS subtract_i64
-local function rt_rotate_right_i64(lhs: number, rhs: number): number
+local function rt_rotate_right_i64(lhs, rhs)
 	local result_1 = rt_shift_right_u64(lhs, rhs)
 	local result_2 = rt_shift_left_i64(lhs, rt_subtract_i64(SIXTY_FOUR_I64, rhs))
 
@@ -500,7 +500,7 @@ end
 
 -- SECTION equal_i64
 -- NEEDS create_u32_from_i64
-local function rt_equal_i64(lhs: number, rhs: number): boolean
+local function rt_equal_i64(lhs, rhs)
 	local lhs_1, lhs_2 = rt_create_u32_from_i64(lhs)
 	local rhs_1, rhs_2 = rt_create_u32_from_i64(rhs)
 
@@ -509,7 +509,7 @@ end
 
 -- SECTION not_equal_i64
 -- NEEDS create_u32_from_i64
-local function rt_not_equal_i64(lhs: number, rhs: number): boolean
+local function rt_not_equal_i64(lhs, rhs)
 	local lhs_1, lhs_2 = rt_create_u32_from_i64(lhs)
 	local rhs_1, rhs_2 = rt_create_u32_from_i64(rhs)
 
@@ -520,7 +520,7 @@ end
 -- NEEDS bit_xor
 -- NEEDS create_i64_from_u32
 -- NEEDS create_u32_from_i64
-local function rt_flip_sign_bit_i64(source: number): number
+local function rt_flip_sign_bit_i64(source)
 	local source_1, source_2 = rt_create_u32_from_i64(source)
 	local source_2 = bit_xor(source_2, 0x8000_0000)
 
@@ -530,7 +530,7 @@ end
 -- SECTION less_than_s64
 -- NEEDS flip_sign_bit_i64
 -- NEEDS less_than_u64
-local function rt_less_than_s64(lhs: number, rhs: number): boolean
+local function rt_less_than_s64(lhs, rhs)
 	local lhs = rt_flip_sign_bit_i64(lhs)
 	local rhs = rt_flip_sign_bit_i64(rhs)
 
@@ -539,7 +539,7 @@ end
 
 -- SECTION less_than_u64
 -- NEEDS create_u32_from_i64
-local function rt_less_than_u64(lhs: number, rhs: number): boolean
+local function rt_less_than_u64(lhs, rhs)
 	local lhs_1, lhs_2 = rt_create_u32_from_i64(lhs)
 	local rhs_1, rhs_2 = rt_create_u32_from_i64(rhs)
 
@@ -549,7 +549,7 @@ end
 -- SECTION greater_than_s64
 -- NEEDS flip_sign_bit_i64
 -- NEEDS greater_than_u64
-local function rt_greater_than_s64(lhs: number, rhs: number): boolean
+local function rt_greater_than_s64(lhs, rhs)
 	local lhs = rt_flip_sign_bit_i64(lhs)
 	local rhs = rt_flip_sign_bit_i64(rhs)
 
@@ -558,7 +558,7 @@ end
 
 -- SECTION greater_than_u64
 -- NEEDS create_u32_from_i64
-local function rt_greater_than_u64(lhs: number, rhs: number): boolean
+local function rt_greater_than_u64(lhs, rhs)
 	local lhs_1, lhs_2 = rt_create_u32_from_i64(lhs)
 	local rhs_1, rhs_2 = rt_create_u32_from_i64(rhs)
 
@@ -567,25 +567,25 @@ end
 
 -- SECTION less_than_equal_s64
 -- NEEDS greater_than_s64
-local function rt_less_than_equal_s64(lhs: number, rhs: number): boolean
+local function rt_less_than_equal_s64(lhs, rhs)
 	return not rt_greater_than_s64(lhs, rhs)
 end
 
 -- SECTION less_than_equal_u64
 -- NEEDS greater_than_u64
-local function rt_less_than_equal_u64(lhs: number, rhs: number): boolean
+local function rt_less_than_equal_u64(lhs, rhs)
 	return not rt_greater_than_u64(lhs, rhs)
 end
 
 -- SECTION greater_than_equal_s64
 -- NEEDS less_than_s64
-local function rt_greater_than_equal_s64(lhs: number, rhs: number): boolean
+local function rt_greater_than_equal_s64(lhs, rhs)
 	return not rt_less_than_s64(lhs, rhs)
 end
 
 -- SECTION greater_than_equal_u64
 -- NEEDS less_than_u64
-local function rt_greater_than_equal_u64(lhs: number, rhs: number): boolean
+local function rt_greater_than_equal_u64(lhs, rhs)
 	return not rt_less_than_u64(lhs, rhs)
 end
 
@@ -598,7 +598,7 @@ local rt_narrow_i64 = rt_create_u32_from_i64_1
 -- NEEDS bit_or
 -- NEEDS create_i64_from_u32
 -- NEEDS create_u32_from_i64_1
-local function rt_extend_s8_to_i64(source: number): number
+local function rt_extend_s8_to_i64(source)
 	local source_1 = bit_and(rt_create_u32_from_i64_1(source), 0xFF)
 
 	return if source_1 < 0x80
@@ -611,7 +611,7 @@ end
 -- NEEDS bit_or
 -- NEEDS create_i64_from_u32
 -- NEEDS create_u32_from_i64_1
-local function rt_extend_s16_to_i64(source: number): number
+local function rt_extend_s16_to_i64(source)
 	local source_1 = bit_and(rt_create_u32_from_i64_1(source), 0xFFFF)
 
 	return if source_1 < 0x8000
@@ -624,7 +624,7 @@ end
 -- NEEDS bit_or
 -- NEEDS create_i64_from_u32
 -- NEEDS create_u32_from_i64_1
-local function rt_extend_s32_to_i64(source: number): number
+local function rt_extend_s32_to_i64(source)
 	local source_1 = rt_create_u32_from_i64_1(source)
 
 	return if source_1 < 0x8000_0000
@@ -637,14 +637,14 @@ end
 -- NEEDS is_positive
 -- NEEDS negate_i64
 -- NEEDS vector_create
-local function rt_convert_s64_to_f32(source: number): vector
+local function rt_convert_s64_to_f32(source)
 	return if is_positive(source) then rt_convert_u64_to_f32(source) else -rt_convert_u64_to_f32(rt_negate_i64(source))
 end
 
 -- SECTION convert_u64_to_f32
 -- NEEDS convert_u64_to_f64
 -- NEEDS vector_create
-local function rt_convert_u64_to_f32(source: number): vector
+local function rt_convert_u64_to_f32(source)
 	local source = rt_convert_u64_to_f64(source)
 
 	return vector_create(source, 0, 0)
@@ -654,19 +654,19 @@ end
 -- NEEDS convert_u64_to_f64
 -- NEEDS is_positive
 -- NEEDS negate_i64
-local function rt_convert_s64_to_f64(source: number): vector
+local function rt_convert_s64_to_f64(source)
 	return if is_positive(source) then rt_convert_u64_to_f64(source) else -rt_convert_u64_to_f64(rt_negate_i64(source))
 end
 
 -- SECTION convert_u64_to_f64
 -- NEEDS create_u32_from_i64
-local function rt_convert_u64_to_f64(source: number): number
+local function rt_convert_u64_to_f64(source)
 	local source_1, source_2 = rt_create_u32_from_i64(source)
 
 	return source_1 + source_2 * 0x1_0000_0000
 end
 
 -- SECTION transmute_i64_to_f64
-local function rt_transmute_i64_to_f64(source: number): number
+local function rt_transmute_i64_to_f64(source)
 	return source
 end
